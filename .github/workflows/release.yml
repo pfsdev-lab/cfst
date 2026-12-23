@@ -1,0 +1,265 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version / tag (e.g., v2.3.5)"
+        required: true
+        type: string
+      release_title:
+        description: "Optional release title (defaults to version tag)"
+        required: false
+        default: ""
+        type: string
+      prerelease:
+        description: "Mark as pre-release"
+        required: false
+        default: false
+        type: boolean
+      draft:
+        description: "Save as draft release"
+        required: false
+        default: false
+        type: boolean
+      generate_notes:
+        description: "Auto-generate release notes"
+        required: false
+        default: true
+        type: boolean
+      include_old:
+        description: "Also build legacy (_old) binaries with Go 1.20 for older Windows/macOS"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build Release Archives
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate version input
+        run: |
+          if [[ -z "${VERSION// /}" ]]; then
+            echo "::error::Version input cannot be empty."
+            exit 1
+          fi
+          if [[ ! "${VERSION}" =~ ^[A-Za-z0-9._-]+$ ]]; then
+            echo "::error::Invalid version tag '${VERSION}'. Allowed characters: A-Z, a-z, 0-9, ., _, -"
+            exit 1
+          fi
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache: true
+
+      - name: Build and package binaries
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+
+          # Format: GOOS GOARCH GOARM GOMIPS ARCH_LABEL ARCHIVE_TYPE
+          TARGETS=(
+            "darwin amd64 - - amd64 zip"
+            "darwin arm64 - - arm64 zip"
+            "linux 386 - - 386 tar.gz"
+            "linux amd64 - - amd64 tar.gz"
+            "linux arm64 - - arm64 tar.gz"
+            "linux arm 5 - armv5 tar.gz"
+            "linux arm 6 - armv6 tar.gz"
+            "linux arm 7 - armv7 tar.gz"
+            "linux mips - softfloat mips tar.gz"
+            "linux mips64 - - mips64 tar.gz"
+            "linux mips64le - - mips64le tar.gz"
+            "linux mipsle - softfloat mipsle tar.gz"
+            "windows 386 - - 386 zip"
+            "windows amd64 - - amd64 zip"
+            "windows arm64 - - arm64 zip"
+          )
+
+          for entry in "${TARGETS[@]}"; do
+            read -r goos goarch goarm gomips label ext <<< "${entry}"
+            pkg_name="cfst_${goos}_${label}"
+            stage="build/${pkg_name}"
+            rm -rf "${stage}"
+            mkdir -p "${stage}"
+
+            bin_name="cfst"
+            if [[ "${goos}" == "windows" ]]; then
+              bin_name="cfst.exe"
+            fi
+
+            env_vars=(CGO_ENABLED=0 GOOS="${goos}" GOARCH="${goarch}")
+            if [[ "${goarm}" != "-" ]]; then
+              env_vars+=(GOARM="${goarm}")
+            fi
+            if [[ "${gomips}" != "-" ]]; then
+              env_vars+=(GOMIPS="${gomips}")
+            fi
+
+            echo "Building ${pkg_name}..."
+            env "${env_vars[@]}" go build -trimpath \
+              -ldflags "-s -w -X main.version=${VERSION}" \
+              -o "${stage}/${bin_name}" .
+
+            cp ip.txt ipv6.txt "${stage}/"
+            if [[ "${goos}" == "windows" ]]; then
+              cp script/cfst_hosts.bat script/cfst_3proxy.bat "${stage}/"
+            elif [[ "${goos}" == "darwin" ]]; then
+              cp script/cfst_hosts_mac.sh "${stage}/cfst_hosts.sh"
+              chmod +x "${stage}/cfst_hosts.sh"
+            else
+              cp script/cfst_hosts.sh "${stage}/cfst_hosts.sh"
+              chmod +x "${stage}/cfst_hosts.sh"
+            fi
+
+            if [[ "${ext}" == "tar.gz" ]]; then
+              tar -C "${stage}" -czf "dist/${pkg_name}.tar.gz" "${bin_name}" ip.txt ipv6.txt cfst_hosts.sh
+            else
+              (cd "${stage}" && zip -q -r "${GITHUB_WORKSPACE}/dist/${pkg_name}.zip" .)
+            fi
+          done
+
+          ls -lh dist/
+
+      - name: Upload standard archives
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfst-archives
+          path: dist/*
+          if-no-files-found: error
+
+  build-legacy:
+    name: Build Legacy Archives (_old, Go 1.20)
+    if: inputs.include_old
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go 1.20
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.20"
+          cache: true
+
+      - name: Build and package legacy binaries
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+
+          # Go 1.20 is the last release supporting Windows 7/8 and macOS 10.13/10.14
+          TARGETS=(
+            "darwin amd64"
+            "darwin arm64"
+            "windows 386"
+            "windows amd64"
+          )
+
+          for entry in "${TARGETS[@]}"; do
+            read -r goos goarch <<< "${entry}"
+            pkg_name="cfst_${goos}_${goarch}_old"
+            stage="build/${pkg_name}"
+            rm -rf "${stage}"
+            mkdir -p "${stage}"
+
+            bin_name="cfst"
+            if [[ "${goos}" == "windows" ]]; then
+              bin_name="cfst.exe"
+            fi
+
+            echo "Building ${pkg_name}..."
+            CGO_ENABLED=0 GOOS="${goos}" GOARCH="${goarch}" go build -trimpath \
+              -ldflags "-s -w -X main.version=${VERSION}" \
+              -o "${stage}/${bin_name}" .
+
+            cp ip.txt ipv6.txt "${stage}/"
+            if [[ "${goos}" == "windows" ]]; then
+              cp script/cfst_hosts.bat script/cfst_3proxy.bat "${stage}/"
+            else
+              cp script/cfst_hosts_mac.sh "${stage}/cfst_hosts.sh"
+              chmod +x "${stage}/cfst_hosts.sh"
+            fi
+
+            (cd "${stage}" && zip -q -r "${GITHUB_WORKSPACE}/dist/${pkg_name}.zip" .)
+          done
+
+          ls -lh dist/
+
+      - name: Upload legacy archives
+        uses: actions/upload-artifact@v4
+        with:
+          name: cfst-archives-old
+          path: dist/*
+          if-no-files-found: error
+
+  release:
+    name: Publish GitHub Release
+    needs: [build, build-legacy]
+    if: always() && needs.build.result == 'success' && (needs.build-legacy.result == 'success' || needs.build-legacy.result == 'skipped')
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }}
+      RELEASE_TITLE: ${{ inputs.release_title }}
+      PRERELEASE: ${{ inputs.prerelease }}
+      DRAFT: ${{ inputs.draft }}
+      GENERATE_NOTES: ${{ inputs.generate_notes }}
+    steps:
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Generate SHA256 checksums
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum cfst_* | sort -k2 > checksums.txt
+          cat checksums.txt
+
+      - name: Create or update GitHub Release
+        run: |
+          set -euo pipefail
+          if gh release view "${VERSION}" >/dev/null 2>&1; then
+            echo "Release ${VERSION} already exists; uploading/overwriting assets..."
+            gh release upload "${VERSION}" dist/* --clobber
+          else
+            TITLE="${RELEASE_TITLE}"
+            if [[ -z "${TITLE}" ]]; then
+              TITLE="${VERSION}"
+            fi
+
+            ARGS=(
+              --target "${GITHUB_SHA}"
+              --title "${TITLE}"
+            )
+            if [[ "${PRERELEASE}" == "true" ]]; then
+              ARGS+=(--prerelease)
+            fi
+            if [[ "${DRAFT}" == "true" ]]; then
+              ARGS+=(--draft)
+            fi
+            if [[ "${GENERATE_NOTES}" == "true" ]]; then
+              ARGS+=(--generate-notes)
+            fi
+
+            gh release create "${VERSION}" dist/* "${ARGS[@]}"
+          fi
