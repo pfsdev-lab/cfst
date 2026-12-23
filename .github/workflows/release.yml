@@ -216,6 +216,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
       VERSION: ${{ inputs.version }}
       RELEASE_TITLE: ${{ inputs.release_title }}
       PRERELEASE: ${{ inputs.prerelease }}
