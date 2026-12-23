@@ -5,10 +5,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        Before submitting, please search existing [**Issues**](https://github.com/XIU2/CloudflareSpeedTest/issues) and [**Discussions**](https://github.com/XIU2/CloudflareSpeedTest/discussions) (including [**closed**](https://github.com/XIU2/CloudflareSpeedTest/issues?q=is%3Aissue+is%3Aclosed) ones) to avoid duplicates!
+        Before submitting, please search existing [**Issues**](https://github.com/pfsdev-lab/cfst/issues) and [**Discussions**](https://github.com/pfsdev-lab/cfst/discussions) (including [**closed**](https://github.com/pfsdev-lab/cfst/issues?q=is%3Aissue+is%3Aclosed) ones) to avoid duplicates!
 
         > [!NOTE]
-        > Note: If your request is **unrelated to CFST itself**, please post in [**Discussions**](https://github.com/XIU2/CloudflareSpeedTest/discussions) instead!
+        > Note: If your request is **unrelated to CFST itself**, please post in [**Discussions**](https://github.com/pfsdev-lab/cfst/discussions) instead!
 
         > [!TIP]
         > Also, **niche or highly personalized** feature requests (needed by **very few people** or **only yourself**) are generally not accepted.

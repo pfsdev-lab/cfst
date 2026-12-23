@@ -5,7 +5,7 @@ export PATH
 #	Project: CloudflareSpeedTest Auto-Update dnsmasq Config
 #	Version: 1.0.1
 #	Author: XIU2,Sving1024
-#	Repo: https://github.com/XIU2/CloudflareSpeedTest
+#	Repo: https://github.com/pfsdev-lab/cfst
 # --------------------------------------------------------------
 
 _UPDATE() {

@@ -5,10 +5,10 @@ body:
   - type: markdown
     attributes:
       value: |
-        Before submitting, please search existing [**Issues**](https://github.com/XIU2/CloudflareSpeedTest/issues) and [**Discussions**](https://github.com/XIU2/CloudflareSpeedTest/discussions) (including [**closed**](https://github.com/XIU2/CloudflareSpeedTest/issues?q=is%3Aissue+is%3Aclosed) ones) to avoid duplicates!
+        Before submitting, please search existing [**Issues**](https://github.com/pfsdev-lab/cfst/issues) and [**Discussions**](https://github.com/pfsdev-lab/cfst/discussions) (including [**closed**](https://github.com/pfsdev-lab/cfst/issues?q=is%3Aissue+is%3Aclosed) ones) to avoid duplicates!
 
         > [!NOTE]
-        > Note: If your issue is **unrelated to CFST itself** (such as general Cloudflare CDN network issues), please post in [**Discussions**](https://github.com/XIU2/CloudflareSpeedTest/discussions) instead! (Off-topic Issues will be moved there.)
+        > Note: If your issue is **unrelated to CFST itself** (such as general Cloudflare CDN network issues), please post in [**Discussions**](https://github.com/pfsdev-lab/cfst/discussions) instead! (Off-topic Issues will be moved there.)
         ****
   - type: textarea
     id: description
