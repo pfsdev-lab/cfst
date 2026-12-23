@@ -1,4 +1,4 @@
-# XIU2/CloudflareSpeedTest - Scripts
+# pfsdev-lab/cfst - Scripts
 
 These are scripts that invoke **CFST** and **extend it with additional custom functionality**.
 
@@ -12,7 +12,7 @@ For example, the scripts below implement extra workflows as external wrappers.
 
 Overall, these scripts are fairly simple with single-purpose functionality. Besides meeting some users' needs, they serve ***more as example references for integrating CFST with scripts***. Users who know scripting or programming can easily build **custom, self-sufficient** solutions.
 
-Of course, if you have a handy script of your own, feel free to share it via [**Issues**](https://github.com/XIU2/CloudflareSpeedTest/issues), [**Discussions**](https://github.com/XIU2/CloudflareSpeedTest/discussions), or **Pull requests** so it can be added here for more people to use!
+Of course, if you have a handy script of your own, feel free to share it via [**Issues**](https://github.com/pfsdev-lab/cfst/issues), [**Discussions**](https://github.com/pfsdev-lab/cfst/discussions), or **Pull requests** so it can be added here for more people to use!
 
 > Tip: Click the three-line menu icon in the top-right corner to view the table of contents~
 

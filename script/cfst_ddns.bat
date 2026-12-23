@@ -3,7 +3,7 @@
 ::	Project: CloudflareSpeedTest Auto-Update DNS Records
 ::	Version: 1.0.6
 ::	Author: XIU2
-::	Repo: https://github.com/XIU2/CloudflareSpeedTest
+::	Repo: https://github.com/pfsdev-lab/cfst
 :: --------------------------------------------------------------
 Setlocal Enabledelayedexpansion
 

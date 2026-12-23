@@ -1,10 +1,10 @@
-# XIU2/CloudflareSpeedTest
+# pfsdev-lab/cfst
 
-[![Go Version](https://img.shields.io/github/go-mod/go-version/XIU2/CloudflareSpeedTest.svg?style=flat-square&label=Go&color=00ADD8&logo=go)](https://github.com/XIU2/CloudflareSpeedTest/)
-[![Release Version](https://img.shields.io/github/v/release/XIU2/CloudflareSpeedTest.svg?style=flat-square&label=Release&color=00ADD8&logo=github)](https://github.com/XIU2/CloudflareSpeedTest/releases/latest)
-[![GitHub license](https://img.shields.io/github/license/XIU2/CloudflareSpeedTest.svg?style=flat-square&label=License&color=00ADD8&logo=github)](https://github.com/XIU2/CloudflareSpeedTest/)
-[![GitHub Star](https://img.shields.io/github/stars/XIU2/CloudflareSpeedTest.svg?style=flat-square&label=Star&color=00ADD8&logo=github)](https://github.com/XIU2/CloudflareSpeedTest/)
-[![GitHub Fork](https://img.shields.io/github/forks/XIU2/CloudflareSpeedTest.svg?style=flat-square&label=Fork&color=00ADD8&logo=github)](https://github.com/XIU2/CloudflareSpeedTest/)
+[![Go Version](https://img.shields.io/github/go-mod/go-version/pfsdev-lab/cfst.svg?style=flat-square&label=Go&color=00ADD8&logo=go)](https://github.com/pfsdev-lab/cfst/)
+[![Release Version](https://img.shields.io/github/v/release/pfsdev-lab/cfst.svg?style=flat-square&label=Release&color=00ADD8&logo=github)](https://github.com/pfsdev-lab/cfst/releases/latest)
+[![GitHub license](https://img.shields.io/github/license/pfsdev-lab/cfst.svg?style=flat-square&label=License&color=00ADD8&logo=github)](https://github.com/pfsdev-lab/cfst/)
+[![GitHub Star](https://img.shields.io/github/stars/pfsdev-lab/cfst.svg?style=flat-square&label=Star&color=00ADD8&logo=github)](https://github.com/pfsdev-lab/cfst/)
+[![GitHub Fork](https://img.shields.io/github/forks/pfsdev-lab/cfst.svg?style=flat-square&label=Fork&color=00ADD8&logo=github)](https://github.com/pfsdev-lab/cfst/)
 
 Many overseas websites use Cloudflare CDN, yet the IPs assigned to visitors in mainland China are often suboptimal (high latency, packet loss, and slow speeds).  
 Although Cloudflare publishes all of its [IP ranges](https://www.cloudflare.com/ips/), finding the best one manually out of so many IPs is exhausting — which is why this tool exists.
@@ -25,7 +25,7 @@ Of course, this project also supports latency testing for **`other CDNs / websit
 
 ### Download and Run
 
-1. Download the precompiled binary ([GitHub Releases](https://github.com/XIU2/CloudflareSpeedTest/releases) / [Lanzou Cloud](https://xiu.lanzoub.com/b0742hkxe)) and extract it.
+1. Download the precompiled binary ([GitHub Releases](https://github.com/pfsdev-lab/cfst/releases) / [Lanzou Cloud](https://xiu.lanzoub.com/b0742hkxe)) and extract it.
 2. Double-click `cfst.exe` (on Windows) and wait for the speed test to finish...
 
 <details>
@@ -49,7 +49,7 @@ scoop install dorado/cloudflare-speedtest
 
 ****
 
-The commands below are examples only — please check [**Releases**](https://github.com/XIU2/CloudflareSpeedTest/releases) for actual version numbers and filenames.
+The commands below are examples only — please check [**Releases**](https://github.com/pfsdev-lab/cfst/releases) for actual version numbers and filenames.
 
 > Installation and usage on macOS are the same, though you can download and extract the archive however you prefer (skipping the first few steps below). You still need to run it in a terminal (and don't forget to **grant execute permissions**).
 
@@ -61,15 +61,15 @@ mkdir cfst
 cd cfst
 
 # Download the CFST archive (this URL always points to the latest release; replace the filename as needed)
-wget -N https://github.com/XIU2/CloudflareSpeedTest/releases/latest/download/cfst_linux_amd64.tar.gz
+wget -N https://github.com/pfsdev-lab/cfst/releases/latest/download/cfst_linux_amd64.tar.gz
 # If downloading from a restricted network in China, try one of these mirrors:
-# wget -N https://wget.la/https://github.com/XIU2/CloudflareSpeedTest/releases/latest/download/cfst_linux_amd64.tar.gz
-# wget -N https://ghfast.top/https://github.com/XIU2/CloudflareSpeedTest/releases/latest/download/cfst_linux_amd64.tar.gz
-# wget -N https://ghproxy.it/https://github.com/XIU2/CloudflareSpeedTest/releases/latest/download/cfst_linux_amd64.tar.gz
-# wget -N https://gh-proxy.org/https://github.com/XIU2/CloudflareSpeedTest/releases/latest/download/cfst_linux_amd64.tar.gz
-# wget -N https://cdn.gh-proxy.org/https://github.com/XIU2/CloudflareSpeedTest/releases/latest/download/cfst_linux_amd64.tar.gz
+# wget -N https://wget.la/https://github.com/pfsdev-lab/cfst/releases/latest/download/cfst_linux_amd64.tar.gz
+# wget -N https://ghfast.top/https://github.com/pfsdev-lab/cfst/releases/latest/download/cfst_linux_amd64.tar.gz
+# wget -N https://ghproxy.it/https://github.com/pfsdev-lab/cfst/releases/latest/download/cfst_linux_amd64.tar.gz
+# wget -N https://gh-proxy.org/https://github.com/pfsdev-lab/cfst/releases/latest/download/cfst_linux_amd64.tar.gz
+# wget -N https://cdn.gh-proxy.org/https://github.com/pfsdev-lab/cfst/releases/latest/download/cfst_linux_amd64.tar.gz
 # If the download fails, try removing -N (remember to remove the old archive first when updating: rm cfst_linux_amd64.tar.gz)
-# To download a specific version, e.g.: wget -N https://github.com/XIU2/CloudflareSpeedTest/releases/download/v2.3.4/cfst_linux_amd64.tar.gz
+# To download a specific version, e.g.: wget -N https://github.com/pfsdev-lab/cfst/releases/download/v2.3.4/cfst_linux_amd64.tar.gz
 
 # Extract (overwrites existing files directly; replace filename as needed)
 tar -zxf cfst_linux_amd64.tar.gz
@@ -154,7 +154,7 @@ C:\>cfst -h
 
 CloudflareSpeedTest vX.X.X
 Test the latency and speed of all IPs for various CDNs or websites to find the fastest IP (IPv4+IPv6)!
-https://github.com/XIU2/CloudflareSpeedTest
+https://github.com/pfsdev-lab/cfst
 
 Flags:
     -n 200
@@ -233,7 +233,7 @@ To avoid confusion about the **output during testing (Available count, queue siz
 > This example uses common flags together: `-tll 40 -tl 150 -sl 1 -dn 5`, producing:
 
 ```text
-# XIU2/CloudflareSpeedTest vX.X.X
+# pfsdev-lab/cfst vX.X.X
 
 Starting latency test (mode: TCP, port: 443, range: 40 ~ 150 ms, loss: 1.00)
 321 / 321 [-----------------------------------------------------------] Available: 30
@@ -806,8 +806,8 @@ See [**Discussions #312**](https://github.com/XIU2/CloudflareSpeedTest/discussio
 
 ## Feedback & Support
 
-If you run into issues, please search [**Issues**](https://github.com/XIU2/CloudflareSpeedTest/issues) and [**Discussions**](https://github.com/XIU2/CloudflareSpeedTest/discussions) first (including [**Closed**](https://github.com/XIU2/CloudflareSpeedTest/issues?q=is%3Aissue+is%3Aclosed) ones).  
-If you don't find a similar topic, open a new [**Issue**](https://github.com/XIU2/CloudflareSpeedTest/issues/new)!
+If you run into issues, please search [**Issues**](https://github.com/pfsdev-lab/cfst/issues) and [**Discussions**](https://github.com/pfsdev-lab/cfst/discussions) first (including [**Closed**](https://github.com/pfsdev-lab/cfst/issues?q=is%3Aissue+is%3Aclosed) ones).  
+If you don't find a similar topic, open a new [**Issue**](https://github.com/pfsdev-lab/cfst/issues/new)!
 
 > [!NOTE]
 > **Note:** For topics unrelated to CFST bug reports or feature requests, please use the `💬 Discussions` tab.

@@ -22,7 +22,7 @@ func init() {
 	var help = `
 CloudflareSpeedTest ` + version + `
 Test the latency and speed of all IPs for various CDNs or websites to find the fastest IP (IPv4+IPv6)!
-https://github.com/XIU2/CloudflareSpeedTest
+https://github.com/pfsdev-lab/cfst
 
 Flags:
     -n 200
@@ -122,7 +122,7 @@ Flags:
 		fmt.Println("Checking for updates...")
 		checkUpdate()
 		if versionNew != "" {
-			utils.Yellow.Printf("*** New version [%s] available! Please visit [https://github.com/XIU2/CloudflareSpeedTest] to update! ***", versionNew)
+			utils.Yellow.Printf("*** New version [%s] available! Please visit [https://github.com/pfsdev-lab/cfst] to update! ***", versionNew)
 		} else {
 			utils.Green.Println("Currently on the latest version [" + version + "]!")
 		}
@@ -133,7 +133,7 @@ Flags:
 func main() {
 	task.InitRandSeed() // Seed the random number generator
 
-	fmt.Printf("# XIU2/CloudflareSpeedTest %s \n\n", version)
+	fmt.Printf("# pfsdev-lab/cfst %s \n\n", version)
 
 	// Start latency test + filter by delay/loss rate
 	pingData := task.NewPing().Run().FilterDelay().FilterLossRate()

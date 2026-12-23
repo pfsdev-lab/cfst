@@ -7,7 +7,7 @@ cd "$SCRIPT_DIR"
 #	Project: CloudflareSpeedTest Auto-Update Hosts
 #	Version: 1.0.4
 #	Author: XIU2
-#	Repo: https://github.com/XIU2/CloudflareSpeedTest
+#	Repo: https://github.com/pfsdev-lab/cfst
 # --------------------------------------------------------------
 
 _CHECK() {
