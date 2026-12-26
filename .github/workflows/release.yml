@@ -144,7 +144,7 @@ jobs:
           NDK="${ANDROID_SDK_ROOT}/ndk/27.2.12479018"
           ANDROID_TARGETS=(
             "arm64 - arm64 21 aarch64-linux-android"
-            "arm 7 armv7 19 armv7a-linux-androideabi"
+            "arm 7 armv7 21 armv7a-linux-androideabi"
           )
 
           for entry in "${ANDROID_TARGETS[@]}"; do
