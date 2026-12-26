@@ -67,6 +67,11 @@ jobs:
           go-version: "1.24"
           cache: true
 
+      - name: Set up Android NDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "ndk;27.2.12479018"
+
       - name: Build and package binaries
         run: |
           set -euo pipefail
@@ -132,6 +137,39 @@ jobs:
             else
               (cd "${stage}" && zip -q -r "${GITHUB_WORKSPACE}/dist/${pkg_name}.zip" .)
             fi
+          done
+
+          # Android CLI binaries for Termux and other Android terminal environments.
+          # Android builds use the NDK toolchain because Go's Android target requires cgo.
+          NDK="${ANDROID_SDK_ROOT}/ndk/27.2.12479018"
+          ANDROID_TARGETS=(
+            "arm64 - arm64 21 aarch64-linux-android"
+            "arm 7 armv7 19 armv7a-linux-androideabi"
+          )
+
+          for entry in "${ANDROID_TARGETS[@]}"; do
+            read -r goarch goarm label api triple <<< "${entry}"
+            pkg_name="cfst_android_${label}"
+            stage="build/${pkg_name}"
+            rm -rf "${stage}"
+            mkdir -p "${stage}"
+
+            bin_name="cfst"
+            cc="${NDK}/toolchains/llvm/prebuilt/linux-x86_64/bin/${triple}${api}-clang"
+            env_vars=(CGO_ENABLED=1 GOOS=android GOARCH="${goarch}" CC="${cc}")
+            if [[ "${goarm}" != "-" ]]; then
+              env_vars+=(GOARM="${goarm}")
+            fi
+
+            echo "Building ${pkg_name}..."
+            env "${env_vars[@]}" go build -trimpath \\
+              -ldflags "-s -w -X main.version=${VERSION}" \\
+              -o "${stage}/${bin_name}" .
+
+            cp ip.txt ipv6.txt "${stage}/"
+            cp script/cfst_hosts.sh "${stage}/cfst_hosts.sh"
+            chmod +x "${stage}/cfst_hosts.sh"
+            tar -C "${stage}" -czf "dist/${pkg_name}.tar.gz" "${bin_name}" ip.txt ipv6.txt cfst_hosts.sh
           done
 
           ls -lh dist/
