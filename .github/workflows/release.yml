@@ -162,8 +162,8 @@ jobs:
             fi
 
             echo "Building ${pkg_name}..."
-            env "${env_vars[@]}" go build -trimpath \\
-              -ldflags "-s -w -X main.version=${VERSION}" \\
+            env "${env_vars[@]}" go build -trimpath \
+              -ldflags "-s -w -X main.version=${VERSION}" \
               -o "${stage}/${bin_name}" .
 
             cp ip.txt ipv6.txt "${stage}/"
